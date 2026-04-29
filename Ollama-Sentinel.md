@@ -113,19 +113,7 @@ CheckPériodeRôle`psy_state_abnormal`30 minÉtat psychologique du bot (tilt / b
 
 Chaque règle dans `checks.yaml` suit ce schéma :
 
-```yaml
-- name: example_check
-  interval_min: 30
-  description: "Description du check"
-  query: |
-    SELECT col1, col2 FROM bot_trading.table
-    WHERE timestamp > NOW() - INTERVAL '30 minutes'
-  rules:
-    - if: "col1 > 100"
-      gravity: P1
-      title: "Seuil dépassé"
-      action: "Action recommandée à l'opérateur"
-```
+> **Configuration YAML / commande shell retirée du wiki public.** Les exemples concrets sont dans le wiki interne.
 
 L'expression `if` est évaluée dans un environnement Python restreint où chaque colonne du résultat SQL devient une variable.\
 La première règle qui matche déclenche l'alerte (short-circuit).
@@ -171,11 +159,7 @@ sequenceDiagram
 
 Ollama Sentinel tourne en service Windows via `nssm` :
 
-```powershell
-nssm start OllamaSentinel
-nssm restart OllamaSentinel
-nssm stop OllamaSentinel
-```
+> **Configuration YAML / commande shell retirée du wiki public.** Les exemples concrets sont dans le wiki interne.
 
 ### Logs
 

@@ -22,11 +22,7 @@ cd R:\Crypto\Script\bot-trading
 
 ### Démarrer les dashboards
 
-```powershell
-.\LaunchDash.ps1            # Toutes les apps + nginx + ngrok
-.\LaunchDash.ps1 -NoNgrok   # Local uniquement
-.\LaunchDash.ps1 -Stop      # Arrêt propre
-```
+> **Commande développeur retirée du wiki public.** Le guide développeur complet (workflow git, py_compile, déploiement) est dans le wiki interne.
 
 ### Documentation Swagger de l'API
 
@@ -42,12 +38,7 @@ http://localhost:5051/docs
 
 **Toujours valider avec `py_compile` :**
 
-```python
-# Utiliser le Python de production (pas le stub Windows App Store)
-import py_compile
-py_compile.compile(r'path/to/file.py', doraise=True)
-print('OK')
-```
+> **Commande développeur retirée du wiki public.** Le guide développeur complet (workflow git, py_compile, déploiement) est dans le wiki interne.
 
 Chemin Python de production :
 
@@ -66,11 +57,7 @@ C:\Users\denie\AppData\Roaming\uv\python\cpython-3.13.9-windows-x86_64-none\pyth
 
 ### Synchronisation Google Sheets (Backtest + Status)
 
-```powershell
-cd R:\Crypto\Script\bot-trading
-python -c "from backtesting.cowork_sync import main; exit(main())"
-# timeout_ms=90000 recommandé
-```
+> **Commande développeur retirée du wiki public.** Le guide développeur complet (workflow git, py_compile, déploiement) est dans le wiki interne.
 
 ---
 

@@ -18,13 +18,7 @@ SELECT MAX(timestamp) FROM bot_trading.sentinels_tracking;
 
 ### Bot status check
 
-```python
-# Via wongbot_stdio MCP
-bot_status()  # → running / not running
-
-full_diagnostic()  # complete system check
-pipeline_analysis()  # signal → decision → trade pipeline (last 24h)
-```
+> **Procédure d'exploitation retirée du wiki public.** Le runbook opérationnel complet est dans le wiki interne.
 
 ## Deploy a fix
 
@@ -44,32 +38,15 @@ If you observe positions closing **outside Friday PM** without manual action →
 
 ### Open positions right now
 
-```sql
-SELECT trade_id, symbol, broker_id, playbook, entry_price, stop_loss, take_profit
-FROM bot_trading.trades
-WHERE status = 'open'
-ORDER BY created_at DESC;
-```
+> **Procédure d'exploitation retirée du wiki public.** Le runbook opérationnel complet est dans le wiki interne.
 
 ### Today's PnL by broker
 
-```sql
-SELECT broker_id, COUNT(*) AS trades, SUM(pnl_usd) AS pnl
-FROM bot_trading.trades
-WHERE closed_at::date = CURRENT_DATE
-GROUP BY broker_id;
-```
+> **Procédure d'exploitation retirée du wiki public.** Le runbook opérationnel complet est dans le wiki interne.
 
 ### Last 7-day WR
 
-```sql
-SELECT
-  COUNT(*) FILTER (WHERE outcome = 'TP') AS tp,
-  COUNT(*) FILTER (WHERE outcome = 'SL') AS sl,
-  ROUND(100.0 * COUNT(*) FILTER (WHERE outcome = 'TP') / NULLIF(COUNT(*), 0), 1) AS wr_pct
-FROM bot_trading.trades
-WHERE closed_at > NOW() - INTERVAL '7 days';
-```
+> **Procédure d'exploitation retirée du wiki public.** Le runbook opérationnel complet est dans le wiki interne.
 
 ## Bot logs
 

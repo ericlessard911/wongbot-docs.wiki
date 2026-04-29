@@ -6,29 +6,13 @@
 
 ## Opérations bot
 
-```powershell
-# Démarrer le bot
-cd R:\Crypto\Script\bot-trading
-.\start-bot.ps1
-
-# Démarrer les dashboards
-.\LaunchDash.ps1
-
-# Arrêter les dashboards
-.\LaunchDash.ps1 -Stop
-```
+> **Démarrage / arrêt** : un script PowerShell pilote l'ensemble (bot principal + dashboards + tunnel public). Modes : démarrage complet, arrêt propre, démarrage local sans tunnel, démarrage API seule.
 
 ---
 
 ## Surveillance
 
-```powershell
-# Documentation Swagger de l'API
-http://localhost:5051/docs
-
-# Dashboard ngrok
-http://localhost:4040
-```
+> **Endpoints d'observation** : documentation Swagger de l'API métier locale, tableau de bord du tunnel ngrok, et logs streaming des services NSSM (`OllamaSentinel`, etc.).
 
 ---
 
@@ -36,37 +20,15 @@ http://localhost:4040
 
 ### Décisions récentes
 
-```sql
-SELECT id, symbol, timeframe, direction, reason_code,
-       confidence_after_cost, rr_after_cost, take_trade
-FROM bot_trading.decisions
-WHERE timestamp > NOW() - INTERVAL '1 hour'
-ORDER BY id DESC
-LIMIT 20;
-```
+> **Décisions récentes** : on requête `bot_trading.decisions` filtrée sur la dernière heure pour obtenir symbole, timeframe, direction, code de raison, confiance après coût, RR, et l'indicateur `take_trade`. Trié par décroissance d'ID.
 
 ### Santé des sentinels
 
-```sql
-SELECT sentinel, status, count(*),
-       round(avg(score)::numeric, 3) AS avg_score
-FROM bot_trading.sentinels_tracking
-WHERE created_at > NOW() - INTERVAL '2 hours'
-GROUP BY sentinel, status
-ORDER BY avg_score DESC;
-```
+> **Santé des sentinels** : on agrège `bot_trading.sentinels_tracking` sur les 2 dernières heures par sentinel et statut, avec moyenne du score. Permet de repérer un sentinel qui dérive ou est silencieux.
 
 ### Trace du pipeline d'exécution
 
-```sql
-SELECT d.symbol, d.take_trade, d.bridge_eligible, d.reason_code,
-       t.id AS trade_id, t.status, t.pnl_usd
-FROM bot_trading.decisions d
-LEFT JOIN bot_trading.trades t ON t.decision_id = d.id
-WHERE d.timestamp > NOW() - INTERVAL '24 hours'
-  AND d.take_trade = TRUE
-ORDER BY d.id DESC;
-```
+> **Trace pipeline** : jointure `decisions` ↔ `trades` sur 24h pour retrouver la chaîne décision → trade. Filtre `take_trade = TRUE` pour ne voir que les opportunités validées.
 
 > Plus de requêtes : [[GEM Diagnostic Queries]].
 
@@ -74,19 +36,7 @@ ORDER BY d.id DESC;
 
 ## Audit Meta-GEM (Gemini)
 
-```bash
-# Audit d'un fichier unique
-python tools/gemini_repo_client.py audit <path>
-
-# Audit multi-fichiers
-python tools/gemini_repo_client.py audit-batch <path1> <path2>
-
-# Audit complet
-python tools/gemini_repo_client.py audit-full
-
-# Revue d'architecture
-python tools/gemini_repo_client.py architecture
-```
+> **Audit Gemini** : `tools/gemini_repo_client.py` propose plusieurs commandes — audit d'un fichier unique, audit batch multi-fichiers, audit complet du repo, ou revue d'architecture. Chaque audit produit un finding dans `bot_trading.gem_findings`.
 
 > Détails : [[Gemini Bridge MetaGEM]].
 
@@ -94,12 +44,7 @@ python tools/gemini_repo_client.py architecture
 
 ## Validation de fichiers
 
-```python
-# TOUJOURS après modification d'un fichier Python
-import py_compile
-py_compile.compile(r'file.py', doraise=True)
-print('OK')
-```
+> **py_compile** : après toute modification d'un fichier Python, on lance `py_compile.compile(path, doraise=True)` qui retourne `OK` ou lève `PyCompileError`. Étape obligatoire avant commit selon les conventions du projet.
 
 > Voir [[Coding Conventions]] §7 pour le pattern complet.
 
@@ -107,23 +52,7 @@ print('OK')
 
 ## Surveillance Wong Brain
 
-```sql
--- Dernier état psychologique
-SELECT psy_state, intensity, snapshot_at
-FROM bot_trading.psy_snapshots
-ORDER BY snapshot_at DESC LIMIT 1;
-
--- Drift de latence récent
-SELECT drift_label, drift_ratio, snapshot_at
-FROM bot_trading.latency_snapshots
-ORDER BY snapshot_at DESC LIMIT 5;
-
--- Mémoire système
-SELECT key, value, updated_by, updated_at
-FROM bot_trading.system_state
-WHERE namespace = 'wong_brain'
-ORDER BY updated_at DESC;
-```
+> **Commande shell ou requête SQL retirée du wiki public** (propriétaire). Voir le wiki interne `bot-trading.wiki/Useful-Commands.md`.
 
 > Détails : [[Wong Brain Analytics]].
 
@@ -131,18 +60,6 @@ ORDER BY updated_at DESC;
 
 ## Service Ollama Sentinel
 
-```powershell
-# Démarrer
-nssm start OllamaSentinel
-
-# Redémarrer (après modification de checks.yaml)
-nssm restart OllamaSentinel
-
-# Arrêter
-nssm stop OllamaSentinel
-
-# Logs
-Get-Content R:\Crypto\Script\logs\ollama_sentinel.log -Tail 50 -Wait
-```
+> **Service Ollama** : géré par `nssm` (Non-Sucking Service Manager). Les commandes standards sont `start`, `restart`, `stop`. Logs dans le dossier `logs/` du projet avec `Get-Content -Tail 50 -Wait` pour le suivi temps réel.
 
 > Détails : [[Ollama Sentinel]].

@@ -15,11 +15,7 @@ ConnecteurMarchéStatut`bitget_connector.py`Crypto Perpetuals (REST + WebSocket)
 
 **Source** : `utils/asset_class.py`
 
-```python
-is_crypto(symbol)   # → "crypto"
-is_forex(symbol)    # → "forex"
-get_asset_class()   # → "crypto" | "forex" | "metals" | "indices"
-```
+> **Helper de classification d'asset retiré du wiki public.** Les fonctions internes sont documentées dans le wiki interne.
 
 Utilisé par `cost_drag.py`, `trade_shadow.py`, `sweep_sentinel.py`, et la majorité des playbooks.
 

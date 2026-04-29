@@ -39,11 +39,7 @@ Kill spawned processes after use to keep <3-4 visible windows.
 
 ### Log search
 
-```python
-DC:start_search(path="R:\\Crypto\\Script\\logs", pattern="ORPHAN", contextLines=8)
-DC:get_more_search_results(searchId)  # paginate
-DC:stop_search(searchId)  # cleanup
-```
+> **Procédure de debug retirée du wiki public.** Le runbook de debugging complet est dans le wiki interne.
 
 ### File edits
 
@@ -57,20 +53,7 @@ DC:edit_block(file, old_str, new_str)  # exact whitespace match
 
 Before any code change, prove the bug exists in DB.
 
-```sql
--- Example: prove dual-opening loses 2nd row
-SELECT
-  d.decision_id,
-  d.trades_created_count AS planned,
-  COUNT(t.trade_id) AS actual,
-  d.trades_created_count - COUNT(t.trade_id) AS missing
-FROM bot_trading.decisions d
-LEFT JOIN bot_trading.trades t USING (decision_id)
-WHERE d.created_at > NOW() - INTERVAL '7 days'
-  AND d.trades_created_count > 1
-GROUP BY d.decision_id, d.trades_created_count
-HAVING d.trades_created_count != COUNT(t.trade_id);
-```
+> **Procédure de debug retirée du wiki public.** Le runbook de debugging complet est dans le wiki interne.
 
 ### Step 2 — Locate suspect file
 

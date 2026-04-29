@@ -99,16 +99,6 @@ Tous les playbooks ne sont pas appelés à chaque cycle. La sélection des candi
 
 Les playbooks sont chargés dynamiquement par le `playbook_router` à partir du dossier `playbooks/`. Chaque fichier doit définir :
 
-```python
-MODULE_NAME = "nom_du_playbook"
-
-def execute(context: dict) -> dict:
-    """Évalue le contexte et retourne un plan ou inactive."""
-    ...
-
-def _load_params() -> dict:
-    """Charge les paramètres depuis module_tuning."""
-    ...
-```
+> **Squelette de playbook retiré du wiki public.** Le pattern d'implémentation (MODULE_NAME, execute, _load_params) est dans les conventions de codage du wiki interne.
 
 Un playbook qui ne respecte pas ce contrat est ignoré au chargement.

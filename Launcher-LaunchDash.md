@@ -7,12 +7,7 @@
 
 ## Usage
 
-```powershell
-.\LaunchDash.ps1            # Démarre tout (4 apps + nginx + ngrok)
-.\LaunchDash.ps1 -Stop      # Stoppe tout proprement
-.\LaunchDash.ps1 -NoNgrok   # Local uniquement (sans tunnel public)
-.\LaunchDash.ps1 -ApiOnly   # Serveur API seulement
-```
+> **Commande launcher retirée du wiki public.** Les flags et options complètes du launcher sont documentés dans le wiki interne.
 
 ---
 
@@ -59,11 +54,7 @@ Ce script :
 
 Ollama Sentinel tourne en service Windows via `nssm` :
 
-```powershell
-nssm start OllamaSentinel
-nssm restart OllamaSentinel
-nssm stop OllamaSentinel
-```
+> **Commande launcher retirée du wiki public.** Les flags et options complètes du launcher sont documentés dans le wiki interne.
 
 > Détails : [[Ollama Sentinel]].
 

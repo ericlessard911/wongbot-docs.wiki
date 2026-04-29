@@ -162,11 +162,7 @@ Quand Ollama détecte une anomalie ou produit un rapport, il route selon la grav
 
 Quand un destinataire (Eric, Chat, Code, broadcast) lit un message Ollama et l'a traité :
 
-```sql
-UPDATE bot_trading.chgpt_log
-SET status = 'done'
-WHERE id = :msg_id;
-```
+> **Exemple SQL retiré du wiki public.** Voir le wiki interne pour les requêtes de gestion d'inbox.
 
 Les messages Ollama doivent transiter par les états :
 

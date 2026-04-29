@@ -101,15 +101,6 @@ Chaque stratégie déclare le(s) régime(s) où elle est pertinente. La matrice 
 
 Le `strategy_registry.py` charge toutes les stratégies au démarrage selon le pattern :
 
-```python
-# strategies/my_strategy.py
-STRATEGY_NAME = "my_strategy"
-SUPPORTED_REGIMES = ["TREND", "RANGE"]
-SUPPORTED_TIMEFRAMES = ["5m", "15m"]
-
-def evaluate(context: dict) -> dict:
-    """Retourne {direction, score, confidence, metadata} ou None."""
-    ...
-```
+> **Squelette de stratégie retiré du wiki public.** Le pattern d'implémentation (STRATEGY_NAME, SUPPORTED_REGIMES, evaluate) est dans le wiki interne.
 
 Une stratégie qui ne respecte pas ce contrat est ignorée au chargement, sans bloquer le système.

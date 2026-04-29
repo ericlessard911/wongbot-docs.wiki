@@ -21,34 +21,11 @@ Toute contribution respecte les invariants du [[State of Truth]]. Plus spécifiq
 
 Chaque module Python critique doit avoir un header explicite :
 
-```python
-"""
-<NomModule> — Rôle institutionnel.
-
-Couche : L<N> <NomCouche>
-Inputs : <description des inputs>
-Outputs : <description des outputs>
-Side-effects : <tables écrites, ou "none">
-Dépendances : <modules amont>
-Contraintes : <invariants respectés>
-"""
-```
+> **Exemple de code retiré du wiki public.** Le pattern complet (incluant signatures, imports, et exemples concrets) est documenté dans le wiki interne.
 
 Exemple :
 
-```python
-"""
-ConfidenceEngine — calcule la confiance finale via logit model.
-
-Couche : L3 Decision Logic
-Inputs : confluence_score, playbook_confidence, sentinel_aggregate
-Outputs : confidence_after_cost (float), confidence_breakdown (dict)
-Side-effects : aucune (calcul pur)
-Dépendances : cost_drag_calculator
-Contraintes : Single Application Point — appelé une seule fois par cycle.
-              Voir [[Invariants 06 Confiance]].
-"""
-```
+> **Exemple de code retiré du wiki public.** Le pattern complet (incluant signatures, imports, et exemples concrets) est documenté dans le wiki interne.
 
 ---
 
@@ -83,21 +60,7 @@ Les rôles fonctionnels et descriptions se traduisent en français (« la conflu
 
 ### Imports
 
-```python
-# Stdlib
-from __future__ import annotations
-import json
-import logging
-from typing import Any, Optional
-
-# Tiers
-import psycopg2
-from sqlalchemy import create_engine
-
-# Internes (chemins absolus depuis la racine du repo)
-from monitoring.watchers.db_query import execute_query
-from decision.confidence_engine import ConfidenceEngine
-```
+> **Exemple de code retiré du wiki public.** Le pattern complet (incluant signatures, imports, et exemples concrets) est documenté dans le wiki interne.
 
 ### Logging
 
@@ -111,33 +74,13 @@ Utiliser `logging.getLogger(__name__)` plutôt que `print`. Niveaux :
 
 ### Gestion d'erreurs
 
-```python
-# OK : fail-closed explicite
-try:
-    result = compute_something()
-except Exception as e:
-    logger.error("compute_something failed: %s", e)
-    return None  # fail-closed
-
-# PAS OK : silent fallback
-try:
-    result = compute_something()
-except Exception:
-    result = 0  # masque l'erreur, viole fail-closed
-```
+> **Exemple de code retiré du wiki public.** Le pattern complet (incluant signatures, imports, et exemples concrets) est documenté dans le wiki interne.
 
 ### Type hints
 
 Obligatoires pour les signatures publiques :
 
-```python
-def compute_confidence(
-    score: float,
-    cost_drag: float,
-    direction: str,
-) -> Optional[dict[str, Any]]:
-    ...
-```
+> **Exemple de code retiré du wiki public.** Le pattern complet (incluant signatures, imports, et exemples concrets) est documenté dans le wiki interne.
 
 ---
 
@@ -149,17 +92,7 @@ def compute_confidence(
 - Paramètres préparés (`%s` ou SQLAlchemy `:param`), jamais f-strings sur input non contrôlé.
 - `raw_decision` est un `text` — caster en `::jsonb` avant `->`/`#>`.
 
-```sql
--- OK
-SELECT id, symbol, take_trade, confidence
-FROM bot_trading.decisions
-WHERE symbol = %s AND timestamp > NOW() - INTERVAL '24 hours';
-
--- OK (extraction JSONB)
-SELECT raw_decision::jsonb -> 'rr_ratio' AS planned_rr
-FROM bot_trading.decisions
-WHERE id = %s;
-```
+> **Exemple de code retiré du wiki public.** Le pattern complet (incluant signatures, imports, et exemples concrets) est documenté dans le wiki interne.
 
 ---
 

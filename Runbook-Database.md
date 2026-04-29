@@ -6,70 +6,31 @@ Connection: PostgreSQL `bot_trading` schema. Access via `wongbot_stdio:query_db`
 
 ### Is bot writing?
 
-```sql
-SELECT MAX(timestamp) FROM bot_trading.sentinels_tracking;
-SELECT MAX(created_at) FROM bot_trading.trades;
-SELECT MAX(created_at) FROM bot_trading.decisions;
-```
+> **Requête de runbook retirée du wiki public.** Le runbook DBA complet (incluant requêtes, seuils d'alerte, procédures de récupération) est dans le wiki interne.
 
 If any > 5 min ago and bot supposed to be running → investigate.
 
 ### Open trades right now
 
-```sql
-SELECT trade_id, symbol, broker_id, playbook, entry_price,
-       stop_loss, take_profit, breakeven_activated, mfe, mae
-FROM bot_trading.trades
-WHERE status = 'open'
-ORDER BY created_at DESC;
-```
+> **Requête de runbook retirée du wiki public.** Le runbook DBA complet (incluant requêtes, seuils d'alerte, procédures de récupération) est dans le wiki interne.
 
 ### PnL last N days by broker
 
-```sql
-SELECT
-  broker_id,
-  COUNT(*) AS trades,
-  COUNT(*) FILTER (WHERE outcome = 'TP') AS tp,
-  COUNT(*) FILTER (WHERE outcome = 'SL') AS sl,
-  ROUND(SUM(pnl_usd)::numeric, 2) AS pnl
-FROM bot_trading.trades
-WHERE closed_at > NOW() - INTERVAL '7 days'
-GROUP BY broker_id
-ORDER BY broker_id;
-```
+> **Requête de runbook retirée du wiki public.** Le runbook DBA complet (incluant requêtes, seuils d'alerte, procédures de récupération) est dans le wiki interne.
 
 ### Inter-AI messages addressed to me
 
-```sql
--- replace $ROLE with chat / code / gemini / copilot / eric
-SELECT id, role, module, timestamp,
-       substring(message, 1, 200) AS preview
-FROM bot_trading.chgpt_log
-WHERE status = 'unread'
-  AND module LIKE '%\_to\_$ROLE:%' ESCAPE '\'
-ORDER BY id DESC;
-```
+> **Requête de runbook retirée du wiki public.** Le runbook DBA complet (incluant requêtes, seuils d'alerte, procédures de récupération) est dans le wiki interne.
 
 ## Schema introspection
 
 Always run **before** querying an unknown table:
 
-```sql
-SELECT column_name, data_type
-FROM information_schema.columns
-WHERE table_schema = 'bot_trading' AND table_name = '$TABLE'
-ORDER BY ordinal_position;
-```
+> **Requête de runbook retirée du wiki public.** Le runbook DBA complet (incluant requêtes, seuils d'alerte, procédures de récupération) est dans le wiki interne.
 
 List all tables in schema:
 
-```sql
-SELECT table_name
-FROM information_schema.tables
-WHERE table_schema = 'bot_trading'
-ORDER BY table_name;
-```
+> **Requête de runbook retirée du wiki public.** Le runbook DBA complet (incluant requêtes, seuils d'alerte, procédures de récupération) est dans le wiki interne.
 
 ## Anti-patterns to avoid
 

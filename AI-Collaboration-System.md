@@ -136,12 +136,7 @@ Copilot opère dans VS Code sur le diff actuel. Ses findings arrivent par :
 
 Quand un agent rejoint (nouveau Copilot VS Code, instance Gemini fraîche, session Code redémarrée), un handshake est posté :
 
-```sql
-INSERT INTO bot_trading.chgpt_log (timestamp, role, message, module, status)
-VALUES (NOW(), '<my_role>',
-  'Handshake. Session démarrée. Convention reconnue.',
-  '<my_role>_to_broadcast:handshake', 'unread');
-```
+> **Exemple SQL d'insertion retiré du wiki public.** Voir le wiki interne pour les requêtes complètes de handshake et de routage.
 
 Les autres agents confirment réception en marquant `status='read'`.
 

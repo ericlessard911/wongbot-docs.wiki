@@ -32,20 +32,7 @@ Un playbook produit :
 
 ## Contrat de sortie standard
 
-```python
-{
-    "status": "confirmed" | "partial" | "rejected" | "inactive",
-    "direction": "bullish" | "bearish",
-    "entry_price": float,
-    "stop_loss": float,
-    "take_profit": float,
-    "tp2_price": Optional[float],
-    "confidence_modifier": float,  # ajustement de confiance proposé
-    "playbook_id": str,
-    "playbook_signature": str,
-    "context": dict,
-}
-```
+> **Schéma de retour playbook retiré du wiki public.** L'interface complète d'un playbook (status, direction, entry/SL/TP, modifiers) est documentée dans le wiki interne.
 
 > Aucun champ ne peut être omis dans un playbook `confirmed` (cf. [[Invariants 07 Playbooks]] §2).
 

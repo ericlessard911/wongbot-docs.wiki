@@ -58,11 +58,7 @@ Tunnel HTTP qui expose nginx (port 8080 local) sur une URL publique pour accès 
 
 ### Démarrage / arrêt
 
-```powershell
-.\LaunchDash.ps1            # démarre nginx + ngrok
-.\LaunchDash.ps1 -NoNgrok   # local uniquement (pas de tunnel public)
-.\LaunchDash.ps1 -Stop      # arrête nginx + ngrok
-```
+> **Commande infrastructure retirée du wiki public.** La configuration nginx/ngrok complète est dans le wiki interne.
 
 ### Sécurité
 

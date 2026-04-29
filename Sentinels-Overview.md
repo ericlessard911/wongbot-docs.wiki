@@ -38,16 +38,7 @@ WongBot dispose de plus de 33 sentinels organisés en familles :
 
 Chaque sentinel doit produire :
 
-```python
-{
-    "status": "ok" | "skipped" | "error",
-    "direction": "bullish" | "bearish" | "neutral",
-    "score": float,        # [0.0, 1.0]
-    "confidence": float,   # [0.0, 1.0]
-    "phase": Optional[str],
-    "metadata": dict,       # JSONB libre
-}
-```
+> **Schéma de retour sentinel retiré du wiki public.** L'interface complète d'un sentinel (champs status, direction, score, confidence, phase, metadata) est documentée dans le wiki interne.
 
 ### Persistance
 
