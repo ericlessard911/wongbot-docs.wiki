@@ -72,11 +72,14 @@
 ### 🔄 Cognitive & Feedback
 
 - [[Cognitive Feedback Loop]]
+- [[Wong Brain Analytics]]
 
 ### 🤖 AI Collaboration
 
-- [[Gemini Bridge MetaGEM]]
 - [[AI Collaboration System]]
+- [[Gemini Bridge MetaGEM]]
+- [[Ollama Junior Analyst]]
+- [[Ollama Sentinel]]
 
 ### 🖥️ Infrastructure
 
