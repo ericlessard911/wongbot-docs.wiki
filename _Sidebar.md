@@ -38,6 +38,7 @@
 - [[Playbooks Overview]]
 - [[Playbooks Catalog]]
 - [[PlaybookEngine T3]]
+- [[Playbook Chart Pattern Inducement]]
 
 ### 🎯 Strategies
 
@@ -76,6 +77,7 @@
 
 ### 🤖 AI Collaboration
 
+- [[AI Operator Manual]] 📖
 - [[AI Collaboration System]]
 - [[Gemini Bridge MetaGEM]]
 - [[Ollama Junior Analyst]]
@@ -95,6 +97,15 @@
 - [[Bugs P2 Tech Debt]]
 - [[Bugs Resolved Registry]]
 - [[Maintenance April 2026]]
+
+### 📊 Backtesting & Walk-Forward
+
+- [[Backtesting Engine]] 🆕
+  - Mode A : replay décisions DB + gate overrides
+  - Mode B : OOS ICT sur candles pures
+  - Walk-forward robustesse
+  - Scheduler hebdomadaire
+- [[Sentinel Essence Testing Methodology]]
 
 ### 📖 Developer Guide
 
