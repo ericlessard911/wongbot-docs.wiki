@@ -106,6 +106,7 @@
   - Walk-forward robustesse
   - Scheduler hebdomadaire
 - [[Sentinel Essence Testing Methodology]]
+- [[Playbook Backtest Validation Methodology]]
 
 ### 📖 Developer Guide
 
