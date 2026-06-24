@@ -38,3 +38,20 @@ python backtesting/sentinelles/run_all_sentinels.py
 ```
 
 Le script affichera un tableau de synthèse complet détaillant le ratio `PASS/FAIL` par sentinelle et l'exactitude des directions repérées.
+
+---
+
+## 5. Le Portail Automatisé de Synchronisation (Test de Registre)
+Pour éradiquer définitivement les erreurs de désynchronisation de registres (ex: une sentinelle présente sur disque mais oubliée dans un des orchestrateurs), un test de synchronisation automatisé a été mis en place : **`tests/test_sentinel_registry_sync.py`**.
+
+### Fonctionnement du Test de Garde :
+1.  **Scan Physique du Disque :** Le test liste dynamiquement tous les fichiers `*_sentinel.py` présents dans le répertoire `sentinels/` (en excluant automatiquement les utilitaires de base ou les shims).
+2.  **Analyse des Registres :**
+    *   Il lit la liste locale `sentinel_modules` de l'orchestrateur de test (`sentinels/sentinel_orchestrator.py`) via une analyse AST (Abstract Syntax Tree).
+    *   Il importe la configuration de production `TIER3_MODULE_PATHS` et `FLOW_ORDER` de l'orchestrateur temps réel (`manager/sentinels_orchestrator.py`).
+3.  **Vérification de Cohérence :** Le test échoue bruyamment à la moindre asymétrie. Par exemple, si une sentinelle existe physiquement mais est absente d'un des orchestrateurs (comme c'était le cas pour `adx_sentinel` et `momentum_flow_engine` qui restaient dormants en production), le test bloque le pipeline avec une alerte rouge explicite.
+
+### Commande d'Exécution du Test de Synchronisation :
+```powershell
+python tests/test_sentinel_registry_sync.py
+```
