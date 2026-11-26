@@ -40,6 +40,10 @@
 - [[PlaybookEngine T3]]
 - [[Playbook Chart Pattern Inducement]]
 
+### 🧪 Backtesting
+
+- [[Replay Cumulatif AB FVG]]
+
 ### 🎯 Strategies
 
 - [[Strategies Catalog]]
